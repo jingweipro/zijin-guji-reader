@@ -192,10 +192,12 @@ function openFulltextSearch(initialBook) {
     if (!hit || !job) return;
     const id=bookIndex(hit.book);
     try {
-      const chapters=await ensureBookText(id);
+      const chapters=await ensureBookDirectory(id);
       if (!active(job.signal)) return;
       const chapter=chapters.findIndex(c=>c.id===hit.chapterId);
       if (chapter<0) throw new Error('章节与当前版本不一致');
+      await ensureReaderRange(id,chapter-1,chapter+1);
+      if (!active(job.signal)) return;
       if (hit.field==='note') settings.annotations=true;
       goLocation(id,{chapter,offset:hit.offset});
       highlightSearchStart(chapter,hit.offset);

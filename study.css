@@ -62,3 +62,5 @@
 .correction-form blockquote b{text-decoration:underline;text-underline-offset:.2em}
 .correction-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:1rem 0}
 .correction-form [role=alert]{color:#a13e2b}
+
+a.share-source{align-self:center;color:inherit;text-underline-offset:3px;padding:5px 10px}

@@ -39,6 +39,7 @@ export function createSearchIndex(shell) {
     const hash = digest(bytes);
     assets.set(hash + '.json', bytes);
     shards.push({book:meta.id, hash});
+    return hash;
   }
 
   function frequentCounts() {
@@ -89,14 +90,21 @@ export function createSearchIndex(shell) {
   return {
     index(meta, content) {
       editions[meta.id]=meta.contentSha256;
+      const directory=[],parts=[];
       let chunk = [], length = 0;
+      function flush(){
+        parts.push(addShard(meta,chunk));
+        chunk=[];length=0;
+      }
       for (const chapter of content.chapters) {
         const size = chapter.blocks.reduce((n,b) => n+(b.note ?? b.main).length,0);
-        if (length && length+size > 32000) { addShard(meta,chunk); chunk=[]; length=0; }
+        if (length && length+size > 32000) flush();
+        directory.push({id:chapter.id,title:chapter.title,part:chapter.part,shard:parts.length});
         chunk.push({id:chapter.id, title:chapter.title, blocks:chapter.blocks});
         length+=size;
       }
-      if (chunk.length) addShard(meta,chunk);
+      if (chunk.length) flush();
+      if(parts.length>1) return store({schemaVersion:1,bookId:meta.id,contentSha256:meta.contentSha256,parts,chapters:directory});
     },
     finish(add) {
       if (!shards.length) return '';

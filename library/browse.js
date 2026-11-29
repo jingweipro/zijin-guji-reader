@@ -3,6 +3,13 @@ const referenceCategories = {};
 const referenceLists = [];
 const localLists = [];
 
+const requestedReadings = [
+  ['逍遥游','zhuangzi','pian-01'],['了凡四训','liaofan-sixun'],['心经','cbeta-t08n0251'],
+  ['礼论','xunzi','pian-19'],['太上感应篇','taishang-ganying-pian'],['太上老君说常清静经','qingjing-jing'],
+  ['黄帝阴符经','huangdi-yinfu-jing'],['大医精诚','beiji-qianjin-yaofang','vol-01-section-002'],['寒窑赋','hanyao-fu'],['诫子书','jiezi-shu'],
+  ['教条示龙场诸生','jiaotiao-longchang'],['神灭论','shenmie-lun']
+];
+
 function displayCategory(book) {
   // 原台账中的「曲类」是「词曲类」的子集，展示合并，底本元数据不改。
   return book.section==='集' && book.category==='曲类' ? '词曲类' : book.category;
@@ -31,6 +38,10 @@ function collectionIndex(catalog) {
     }));
     if(entries.length) lists.push({id:list.id,name:list.name,entries});
   }
+  const requested=requestedReadings.filter(([,id])=>byId.has(id)).map(([title,id,chapterId])=>({
+    title,book:byId.get(id),reading:'#read/'+id+(chapterId?'/'+chapterId:'')
+  }));
+  if(requested.length)lists.push({id:'reader-requests',name:'群友点读',entries:requested});
   return lists;
 }
 
@@ -64,10 +75,13 @@ function showBrowseBook(book){
   browsePendingReturn=captureBrowsePosition();
   showBookDetail(index);
 }
+function openRequestedReading(hash){
+  if(location.hash===hash)start();else location.hash=hash;
+}
 function browseCover(entry){
   const readable=Boolean(entry.book);
-  const el=readable ? browseButton('browse-cover',undefined,()=>showBrowseBook(entry.book)) : makeBrowseEl('div','browse-cover unavailable');
-  const title=readable?convertScript(entry.book.title,'simplified'):entry.title;
+  const el=readable ? browseButton('browse-cover',undefined,()=>entry.reading?openRequestedReading(entry.reading):showBrowseBook(entry.book)) : makeBrowseEl('div','browse-cover unavailable');
+  const title=entry.reading?entry.title:readable?convertScript(entry.book.title,'simplified'):entry.title;
   const byline=readable?coverByline(entry.book):entry.byline;
   el.append(makeBrowseEl('strong','',title),makeBrowseEl('small','',byline));
   if(!readable)el.append(makeBrowseEl('span','entry-state','未入库'));
