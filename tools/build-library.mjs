@@ -65,10 +65,10 @@ for(const dir of args){
   }
   // Comparison texts are intentionally not distributed by the data repositories.
   delete meta.witness;
-  books.push(meta);seen.add(id);
+  const readingIndex=index.index(meta,content);
+  books.push(readingIndex?{...meta,readingIndex}:meta);seen.add(id);
   add(base+'meta.json',serialize(meta));add(base+'content.json',raw);
   add(base+'offline.js',offlineScript(id,raw.toString()));
-  index.index(meta,content);
  }
 }
 assert(books.length,'No selected books');

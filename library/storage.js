@@ -187,7 +187,8 @@ const GujiStorage = (() => {
       }
     }
     function evidence(p,m,cs) {
-      if(!cs || !natural(p.chapter) || !cs[p.chapter])return;
+      if(!cs || !natural(p.chapter) || !cs[p.chapter]?.blocks ||
+        cs.slice(p.chapter,(p.endChapter??p.chapter)+1).some(c=>!c.blocks))return;
       const at=(c,offset)=>{
         const text=rawChapter(cs[c]);
         if(!natural(offset)||offset>text.length)return null;
@@ -235,7 +236,7 @@ const GujiStorage = (() => {
     function locate(point,cs,same) {
       if(!point)return null;
       const index=cs.findIndex(ch=>ch.id===point.chapterId);
-      if(index<0)return null;
+      if(index<0 || !cs[index].blocks)return null;
       const text=rawChapter(cs[index]);
       const before=point.before??'', after=point.after??'', sample=before+after;
       if(same && point.offset<=text.length && (!sample || (
@@ -255,6 +256,11 @@ const GujiStorage = (() => {
         const e=p.positionEvidence;
         if(!e){evidence(p,m,cs);continue}
         const same=e.hash?e.hash===m.contentSha256:e.legacy && e.version===m.contentVersion;
+        // Missing blocks in a lazy directory mean "not read yet", not a changed quotation.
+        const ci=cs.findIndex(c=>c.id===e.start?.chapterId);
+        const ei=e.end?cs.findIndex(c=>c.id===e.end.chapterId):ci;
+        if(e.start && ci>=0 && ei>=ci && cs.slice(ci,ei+1).some(c=>!c.blocks))continue;
+        if(!e.start && cs.some(c=>!c.blocks))continue;
         let start=locate(e.start,cs,same);
         // Early exports used absolute main-text offsets with no chapter information.
         if(!e.start&&same&&natural(p.offset)&&!p.legacyPageOnly){
@@ -270,7 +276,7 @@ const GujiStorage = (() => {
         let end=e.end?locate(e.end,cs,same):null;
         if((!start||!end) && !same && e.selected && e.start?.chapterId===e.end?.chapterId){
           const chapter=cs.findIndex(c=>c.id===e.start.chapterId);
-          if(chapter>=0){
+          if(cs[chapter]?.blocks){
             const source=rawChapter(cs[chapter]), pos=source.indexOf(e.selected);
             if(pos>=0 && source.indexOf(e.selected,pos+1)<0){
               start={chapter,offset:pos};end={chapter,offset:pos+e.selected.length};

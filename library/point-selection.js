@@ -66,6 +66,17 @@ function refreshPointControls(){
   if(!completed)button('目录',()=>showToc());
   button('退出',endPointSelection);
   if(completed){
+    const from=chapterList.findIndex(c=>c.id===s.first.chapterId),to=chapterList.findIndex(c=>c.id===s.last.chapterId);
+    if(!readerRangeReady(book,from,to)){
+      const first=s.first,last=s.last,stillActive=()=>pointSession()===s && s.first===first && s.last===last && !s.editing;
+      bar.querySelector('[role=status]').textContent='正在载入所选卷篇…';
+      ensureReaderRange(book,from,to).then(()=>{if(stillActive())refreshPointControls()}).catch(()=>{
+        if(!stillActive())return;
+        bar.querySelector('[role=status]').textContent='所选卷篇未能载入';
+        button('重试',refreshPointControls);
+      });
+      return
+    }
     const actions=document.createElement('div');actions.className='point-actions';actions.setAttribute('aria-label','选文操作');
     for(const [label,action] of studySelectionActions())button(label,()=>{
       // Re-evaluate against the current font/script/annotation visibility, never old DOM.

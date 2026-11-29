@@ -144,6 +144,9 @@ function decorateStudyText(text,chapter,offset,positions){
 }
 let studyMatches=[];
 function searchStudyText(){
+  if(needsText(book)){
+    const task=loadForReading(book,()=>{closeSheet();searchStudyText()});box.dataset.loading=loadToken;return task
+  }
   const normalized=s=>(typeof convertScript==='function'?convertScript(s,'simplified'):s);
   const ignore=/[\s\p{P}]/u;
   const needle=normalized(studyPassage.quote).replace(/[\s\p{P}]/gu,'');
@@ -333,7 +336,7 @@ function showStudyShare(){
   const layouts='<div class="share-tabs share-layouts" aria-label="分享版式">'+[['scroll','长卷'],['pages','分页']].map(([key,label])=>'<button aria-pressed="'+(opts.layout===key)+'" onclick="setCardOption(\'layout\',\''+key+'\')">'+label+'</button>').join('')+'</div>';
   const credit=cardCredits(shareEntry);
   const sourceUrl=cardCreditUrl(catalogue[shareEntry.book]);
-  const source=credit.length?'<details class="share-source"><summary>出处与许可</summary><div>'+credit.map(line=>'<p>'+esc(line)+'</p>').join('')+(sourceUrl?'<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener">查看版本出处页</a>':'')+'</div></details>':'';
+  const source=sourceUrl?'<a class="share-source" href="'+esc(catalogue[shareEntry.book].creditPage)+'" target="_blank" rel="noopener">版本出处</a>':credit.length?'<details class="share-source"><summary>出处与许可</summary><div>'+credit.map(line=>'<p>'+esc(line)+'</p>').join('')+(sourceUrl?'<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener">查看版本出处页</a>':'')+'</div></details>':'';
   openSheet('分享','<div class="share-workspace">'+layouts+'<div id="share-paper-window" tabindex="0" aria-label="从右向左的摘录预览"><div id="share-paper-strip"><canvas id="study-share-canvas" aria-label="竖排摘录预览"></canvas></div></div><div class="share-paging" id="share-paging" aria-live="polite"></div>'+controls+'<div class="share-outputs"><button data-png disabled onclick="saveStudyCard()">保存图片</button><button data-png disabled onclick="sendStudyCard()">分享图片</button><button data-share-text disabled onclick="sendStudyText()">分享文字</button></div>'+source+'</div>');
   box.classList.add('share-screen');drawStudyCard()
 }
@@ -455,8 +458,8 @@ function layoutStudyRuns(runs,rows){
 function cardGrant(meta){return meta?.attribution || meta?.exports}
 function cardCreditUrl(meta){
   if(!/^s\/[\da-z-]+\.html$/.test(meta?.creditPage||''))return '';
-  // Keep attribution local to the current deployment, without exposing a local file path.
-  const url=new URL(meta.creditPage,document.baseURI);
+  const canonical=document.querySelector?.('link[rel=canonical]')?.href;
+  const url=new URL(meta.creditPage,canonical || document.baseURI);
   return ['http:','https:'].includes(url.protocol)?url.href:meta.creditPage;
 }
 function cardCredits(entry){
@@ -496,8 +499,11 @@ function cardMarginalia(meta){
   if(!grant)return [];
   const url=cardCreditUrl(meta);
   const museum=grant.credit.includes('國立故宮博物院');
-  const shortCredit=museum?grant.credit:grant.credit.includes('CBETA')?'CBETA · '+grant.licence:grant.licence;
-  return [shortCredit,(url||grant.licenceUrl).replace(/^https?:\/\//,'')];
+  const address=(url||grant.licenceUrl).replace(/^https?:\/\//,'');
+  if(museum)return [grant.credit,address];
+  if(!url)return [grant.credit,grant.licence+' · '+address];
+  const imprint=grant.credit.includes('CBETA')?'CBETA · '+grant.licence:'出处';
+  return [imprint+' · '+address];
 }
 function studyCardPlan(entry,opts,requestedPart,forcePages=false){
   const meta=catalogue[entry.book],height=opts.height,font=opts.font;
@@ -511,7 +517,7 @@ function studyCardPlan(entry,opts,requestedPart,forcePages=false){
   const heading=opts.chapter?entry.chapterTitle:'';
   const headingWidth=heading?Math.min(42,font*1.4):0,dateWidth=opts.date?25:0;
   const credits=cardMarginalia(meta);
-  const stampWidth=label||opts.seal?27:0,creditWidth=credits.length?25:0;
+  const stampWidth=label||opts.seal?27:0,creditWidth=credits.length?3+credits.length*11:0;
   const fixed=2*pad+dateWidth+headingWidth+stampWidth+creditWidth;
   const naturalCol=Math.ceil(font*1.48),naturalWidth=fixed+naturalCol*layout.length;
   const long=opts.layout==='scroll' && !forcePages && GujiScrollPng.outputSize(naturalWidth,height).scale>=1;
@@ -618,6 +624,13 @@ async function sendStudyText(){
   const entry=shareEntry;
   let credits=preparedCredits;
   if(!credits){try{credits=await preparingCredits}catch{studyFeedback('请重新载入版本出处');return}}
+  const meta=catalogue[entry.book],grant=cardGrant(meta),url=cardCreditUrl(meta);
+  if(grant && /^https:\/\//.test(url)){
+    // Cite the permanent edition page instead of appending every source revision URL.
+    // The attached notice text (including CBETA and software licence terms) travels with the excerpt.
+    credits=Array.from(new Set([grant.credit,grant.method,grant.licence+' · '+grant.licenceUrl,url,
+      ...credits.filter(line=>line.includes('\n'))].filter(Boolean)));
+  }
   const text=[noteExcerpt(entry),'——《'+books[entry.book][0]+'》',...credits].join('\n');
   if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
   await studyCopy(text)

@@ -81,17 +81,17 @@ function oldLocation(id,offset){
  }
  return {chapter:0,offset:0}
 }
-async function loadForReading(id,open){
+async function loadForReading(id,open,load=()=>ensureBookText(id)){
  const token=++loadToken;
  openSheet('正在打开《'+books[id][0]+'》','<p role="status">正在排入正文…</p>');
  try{
-  await ensureBookText(id);
+  await load();
   if(token===loadToken&&box.open&&box.dataset.loading===String(token))open()
  }catch{
   if(token===loadToken&&box.open&&box.dataset.loading===String(token)){
    openSheet('暂时无法打开','<p>正文文件未能加载。</p><button id="retry-book">重试</button>');
    document.getElementById('retry-book').onclick=()=>{
-    loadForReading(id,open);box.dataset.loading=loadToken;
+    loadForReading(id,open,load);box.dataset.loading=loadToken;
    }
   }
  }
@@ -100,7 +100,17 @@ function restartProgress(id){
  delete state.places[id];goLocation(id,{chapter:0,offset:0})
 }
 function readBook(id,oldPage,offset){
- if(needsText(id)){const task=loadForReading(id,()=>readBook(id,oldPage,offset));box.dataset.loading=loadToken;return task}
+ const saved=state.places?.[id],evidence=saved?.positionEvidence;
+ const needsLegacyText=offset>0 || (!saved && state.anchors?.[id]>0) || saved?.legacyAbsoluteOffset ||
+  (evidence && (evidence.legacy || evidence.hash!==catalogue[id].contentSha256));
+ if(needsLegacyText && needsText(id)){
+  const task=loadForReading(id,()=>readBook(id,oldPage,offset));box.dataset.loading=loadToken;return task
+ }
+ const start=Math.max(0,Math.min(catalogue[id].chapterCount-1,saved?.chapter||0));
+ if(!readerRangeReady(id,start-1,start+1)){
+  const task=loadForReading(id,()=>readBook(id,oldPage,offset),()=>ensureReaderRange(id,start-1,start+1));
+  box.dataset.loading=loadToken;return task
+ }
  readerStore.resolveBook(state,id);
  if(state.places?.[id]?.needsReview && offset===undefined){
   openSheet('旧进度待核对','<p>'+esc(state.places[id].needsReview)+'</p><button onclick="restartProgress('+id+')">从篇首重新记录进度</button>');return
@@ -111,7 +121,11 @@ function readBook(id,oldPage,offset){
 const glyphs={toc:'<path d="M4 3v18M8 4h8v16H8zM20 3v18"/>',study:'<path d="m4 16 11-12a2 2 0 0 1 4 4L8 19l-5 1zM13 6l4 4M4 22h17"/>',style:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3c-6 5 2 8 4 10 2 3 1 5 0 7 9-5 6-16-4-17z"/>',mark:'<path d="M6 3h12v18l-6-5-6 5z"/>',close:'<path d="m5 5 14 14M19 5 5 19"/>'};
 function toolIcon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">'+glyphs[id]+'</svg>'}
 function goLocation(id,loc){
- if(needsText(id)){const task=loadForReading(id,()=>goLocation(id,loc));box.dataset.loading=loadToken;return task}
+ const start=Math.max(0,Math.min(catalogue[id].chapterCount-1,loc?.chapter||0));
+ if(!readerRangeReady(id,start-1,start+1)){
+  const task=loadForReading(id,()=>goLocation(id,loc),()=>ensureReaderRange(id,start-1,start+1));
+  box.dataset.loading=loadToken;return task
+ }
  closeSheet();clearTimeout(scrollTimer);clearTimeout(layoutTimer);
  readerStore.resolveBook(state,id);
  const entering=book!==id||!document.getElementById('scrollBook');book=id;chapterList=getChapters(id);
@@ -190,7 +204,19 @@ function calibrateType(){
  probe.remove()
 }
 document.fonts?.addEventListener('loadingdone',calibrateType);
+let drawRequest=0;
 function drawBook(chapter,offset,range){
+ const generation=++drawRequest,id=book;
+ const start=range?.start??Math.max(0,chapter-1),end=range?.end??Math.min(chapterList.length-1,chapter+1);
+ if(!readerRangeReady(id,start,end)){
+  const retry=()=>{if(book===id && generation===drawRequest)drawBook(chapter,offset,range)};
+  ensureReaderRange(id,start,end).then(retry).catch(()=>{
+   if(book!==id || generation!==drawRequest || box.open)return;
+   openSheet('卷篇暂未载入','<p>可以继续阅读已打开的卷篇。</p><button id="retry-chapter">重试</button>');
+   document.getElementById('retry-chapter').onclick=()=>{closeSheet();retry()}
+  });
+  return
+ }
  applyPaper();const size=settings.size;
  const advance=Math.ceil(size*(catalogue[book].layout==='heshanggong'?1.28:1.36)),smallAdvance=Math.max(10,Math.round(advance*.49));
  const height=Math.max(advance*2,scrollBook.clientHeight-8), view=scrollBook.clientWidth;
@@ -199,7 +225,7 @@ function drawBook(chapter,offset,range){
  scrollBook.style.setProperty('--col',columnWidth+'px');scrollBook.style.setProperty('--type',size+'px');scrollBook.style.setProperty('--step',advance+'px');
  scrollBook.style.setProperty('--little',Math.max(9,Math.round(size*.51))+'px');scrollBook.style.setProperty('--short',smallAdvance+'px');
  calibrateType();
- windowStart=range?.start??Math.max(0,chapter-1);windowEnd=range?.end??Math.min(chapterList.length-1,chapter+1);
+ windowStart=start;windowEnd=end;
  readerColumns=[];
  for(let ci=windowStart;ci<=windowEnd;ci++){
   const source=chapterList[ci];let col,used,rawOffset=0;
@@ -240,7 +266,14 @@ function drawBook(chapter,offset,range){
   }
   if(ci===windowEnd&&ci<chapterList.length-1){
    const leading=readerColumns.findLastIndex(c=>c.chapter===chapter&&c.offset<=offset);
-   if(readerColumns.length-leading<visible+2)windowEnd++;
+   if(readerColumns.length-leading<visible+2){
+    if(chapterList[ci+1].blocks)windowEnd++;
+    else {
+     // Adjacent short chapters can occupy less than one display. Fill the next window on demand.
+     const extend={...range,start:windowStart,end:ci+1};
+     setTimeout(()=>{if(book===id && generation===drawRequest)drawBook(chapter,offset,extend)},0);
+    }
+   }
   }
  }
  colStrip.innerHTML=readerColumns.map(c=>'<div class="text-column">'+c.html.join('')+'</div>').join('');
@@ -305,10 +338,23 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',()=>{if(book!==null){clearTimeout(layoutTimer);layoutTimer=setTimeout(()=>{if(book!==null){const loc=readerLocation();drawBook(loc.chapter,loc.offset)}},100)}});
 function start(){
  if(readerStore.warning)storageAlert(readerStore.warning);
- const route=location.hash.match(/^#read\/([a-z0-9-]+)$/);
- const alias={"suwen":"huangdi-neijing","laozi":"laozi-heshanggong"};
+ const route=location.hash.match(/^#read\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
+ const alias={suwen:'huangdi-neijing',laozi:'laozi-heshanggong'};
  const index=route?bookIndex(alias[route[1]]||route[1]):-1;
- if(index>=0){goLocation(index,{chapter:0,offset:0});return}
+ if(index>=0){
+  if(!route[2]){goLocation(index,{chapter:0,offset:0});return}
+  const hash=location.hash;
+  const open=()=>{
+   if(location.hash!==hash)return;
+   const chapter=getChapters(index).findIndex(c=>c.id===route[2]);
+   if(chapter<0){go(2);openSheet('未找到这一篇','<p>这一版本的目录中没有该篇，请核对链接。</p>');return}
+   goLocation(index,{chapter,offset:0})
+  };
+  loadForReading(index,open,()=>ensureBookDirectory(index));box.dataset.loading=loadToken;return
+ }
+ if(location.hash==='#requests'){
+  libraryView.section='书单';libraryView.subset=null;go(2);browseCollection('reader-requests');return
+ }
  if(location.hash==='#library'){
   endPointSelection(); libraryView.section='全部'; libraryView.subset=null; libraryView.query=''; libraryView.searching=false;
   go(2);return

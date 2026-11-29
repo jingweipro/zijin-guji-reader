@@ -44,6 +44,18 @@ try{
  const statuses=await run("Promise.all(['books/qianziwen/edition.txt','books/qianziwen/edition.epub','s/20.html'].map(x=>fetch(x).then(r=>r.status)))");
  assert.deepEqual(statuses,[200,200,200]);
  assert.equal(await run("cardCreditUrl({creditPage:'s/20.html'})"),base+'/s/20.html');
+ await run("openStudyShare({book:0,quote:'天地',runs:[{text:'天地',note:false}]})");
+ const share=await run(`(async()=>{
+   const source=box.querySelector('a.share-source'),meta=catalogue[0];
+   const file=await studyCardFile(),bytes=new TextDecoder().decode(await file.arrayBuffer());
+   return {source:source.textContent,url:source.href,rows:box.querySelectorAll('.share-source p').length,
+     short:cardMarginalia(meta).length,png:file.type,credit:bytes.includes(cardGrant(meta).credit)};
+ })()`);
+ assert.equal(share.source,'版本出处');assert.equal(share.url,base+'/s/20.html');assert.equal(share.rows,0);
+ assert(share.short>=1 && share.short<=2);assert.equal(share.png,'image/png');assert(share.credit);
+ await run('closeSheet()');
+ console.log('PASS standalone PNG embeds edition credit and exposes one source link');
+
  // Isolated, inert audit payloads; mutate only the disposable browser profile.
  await run("closeSheet();const meta=catalogue[0];meta.title='<img data-audit-marker src=x>';meta.exports.licenceUrl='javascript:void(0)';meta.sources.push({kind:'original',status:'approved',detail:'<img data-audit-marker src=x>',url:'javascript:void(0)'});bookSources(0)");
  assert.equal(await run("box.querySelectorAll('[data-audit-marker],a[href^=javascript]').length"),0);

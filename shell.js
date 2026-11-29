@@ -124,11 +124,16 @@ function library(){
   const keywords=[...books[i],entry.author,entry.dynasty,entry.section,entry.category,entry.verifiedEdition||'',...entry.aliases].join(' ');
   return convertScript(keywords,'simplified').toLowerCase().includes(query)
  });
+ const passages=query?requestedReadings.filter(([title,id,chapter])=>chapter&&bookIndex(id)>=0&&convertScript(title,'simplified').includes(query)):[];
  const total=ids.reduce((sum,id)=>sum+bookCharacters(id),0);
  result.innerHTML='<p class="catalogue-count">'+(query?'找到':'共收录')+' <b>'+ids.length+'</b> 本书，<b>'+total.toLocaleString()+'</b> 字</p>'+ids.map(id=>{
   const entry=catalogue[id]||{}, tags=[entry.dynasty,entry.author,entry.section+' · '+entry.category,entry.verifiedEdition].filter(Boolean);
   return '<button class="catalogue-row" onclick="showBookDetail('+id+')"><strong>'+esc(convertScript(books[id][0],'simplified'))+'</strong><span class="catalogue-tags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span></button>'
  }).join('');
+ for(const [title,id,chapter] of passages){
+  const button=browseButton('catalogue-row',title+' · 《'+convertScript(catalogue[bookIndex(id)].title,'simplified')+'》',()=>openRequestedReading('#read/'+id+'/'+chapter));
+  result.append(button);
+ }
 }
 function editionCredit(entry){
  const policy=entry.exports;
