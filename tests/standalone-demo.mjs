@@ -45,6 +45,7 @@ try{
  assert.deepEqual(statuses,[200,200,200]);
  assert.equal(await run("cardCreditUrl({creditPage:'s/20.html'})"),base+'/s/20.html');
  await run("openStudyShare({book:0,quote:'天地',runs:[{text:'天地',note:false}]})");
+ assert.deepEqual(await run("({default:cardFace(studyOptions()).id,chosen:cardFace({face:'wenkai'}).id})"),{default:'fang',chosen:'wenkai'});
  const share=await run(`(async()=>{
    const source=box.querySelector('a.share-source'),meta=catalogue[0];
    const file=await studyCardFile(),bytes=new TextDecoder().decode(await file.arrayBuffer());

@@ -17,7 +17,7 @@ const cardThemes = [
   {name:'宣笺', paper:'#eee3d1', ink:'#3d3128', rule:'#aa9278'}
 ];
 function studyOptions(){
-  return state.cardStyle = {layout:'scroll',theme:1,height:430,font:27,book:true,author:true,chapter:false,seal:true,date:false,rules:true,...state.cardStyle};
+  return state.cardStyle = {layout:'scroll',face:'fang',theme:1,height:430,font:27,book:true,author:true,chapter:false,seal:true,date:false,rules:true,...state.cardStyle};
 }
 function studyKey(){
   return crypto.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
@@ -331,7 +331,7 @@ function showStudyShare(){
   const frames=[['none','无框'],['single','单框'],['double','双框']];
   const framing='<div class="share-switches">'+frames.map(([value,label])=>'<button aria-pressed="'+((opts.frame||'double')===value)+'" onclick="setCardOption(\'frame\',\''+value+'\')">'+label+'</button>').join('')+'<button aria-pressed="'+opts.rules+'" onclick="setCardOption(\'rules\','+!opts.rules+')">界栏</button>'+(opts.layout==='pages'?'<button aria-pressed="'+!!opts.narrow+'" onclick="setCardOption(\'narrow\','+!opts.narrow+')">窄幅</button>':'')+'</div>';
   const styles='<div class="share-switches">'+switches.map(([key,label])=>'<button aria-pressed="'+!!opts[key]+'" onclick="setCardOption(\''+key+'\','+!opts[key]+')">'+label+'</button>').join('')+'</div>'+framing+'<div class="share-colors">'+cardThemes.map((c,i)=>'<button aria-label="'+c.name+'" title="'+c.name+'" aria-pressed="'+(opts.theme===i)+'" style="--swatch:'+c.paper+';--swatch-line:'+c.rule+'" onclick="setCardOption(\'theme\','+i+')"></button>').join('')+'</div>';
-  const fonts='<div class="share-switches">'+typefaces.map(({id:key,name:label})=>'<button aria-pressed="'+((opts.face||'song')===key)+'" onclick="setCardOption(\'face\',\''+key+'\')">'+label+'</button>').join('')+'</div><label class="share-setting">字号<input type="range" min="18" max="38" value="'+opts.font+'" oninput="setCardSize(\'font\',this.value)"></label>';
+  const fonts='<div class="share-switches">'+typefaces.map(({id:key,name:label})=>'<button aria-pressed="'+((opts.face||'fang')===key)+'" onclick="setCardOption(\'face\',\''+key+'\')">'+label+'</button>').join('')+'</div><label class="share-setting">字号<input type="range" min="18" max="38" value="'+opts.font+'" oninput="setCardSize(\'font\',this.value)"></label>';
   const controls='<div class="share-control-panel"><div class="share-tabs">'+[['style','样式'],['font','字体']].map(([key,label])=>'<button aria-pressed="'+(shareTab===key)+'" onclick="shareTab=\''+key+'\';showStudyShare()">'+label+'</button>').join('')+'</div>'+(shareTab==='style'?styles:fonts)+'<label class="share-setting">高度<input type="range" min="280" max="610" step="10" value="'+opts.height+'" oninput="setCardSize(\'height\',this.value)"></label></div>';
   const layouts='<div class="share-tabs share-layouts" aria-label="分享版式">'+[['scroll','长卷'],['pages','分页']].map(([key,label])=>'<button aria-pressed="'+(opts.layout===key)+'" onclick="setCardOption(\'layout\',\''+key+'\')">'+label+'</button>').join('')+'</div>';
   const credit=cardCredits(shareEntry);
@@ -346,7 +346,7 @@ function changeSharePart(delta){sharePart=Math.max(0,Math.min(sharePageCount-1,s
 function verticalGlyph(ch){
   return ({'。':'︒','、':'︑','，':'︐','：':'︓','；':'︔','？':'︖','！':'︕','（':'︵','）':'︶','「':'﹁','」':'﹂','《':'︽','》':'︾','〈':'︿','〉':'﹀','『':'﹃','』':'﹄','【':'︻','】':'︼','…':'︙','—':'︱'})[ch]||ch
 }
-function cardFace(opts){return typefaces.find(face=>face.id===(opts.face||'song'))||typefaces[0]}
+function cardFace(opts){return typefaces.find(face=>face.id===(opts.face||'fang'))||typefaces[0]}
 function loadCardFace(opts){
   const face=cardFace(opts);
   return face.family && document.fonts ? document.fonts.load('24px "'+face.family+'"','天地').catch(()=>[]) : Promise.resolve()
