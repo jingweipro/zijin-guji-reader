@@ -62,6 +62,7 @@ select.shelf-filter{appearance:none;background:var(--ink);color:var(--bg);border
 .detail-actions button:last-child{background:var(--ink);color:var(--bg);flex:2}
 .settings-block{background:var(--faint);border-radius:12px;margin:20px 0;overflow:hidden}
 .settings-row{display:flex;text-align:start;align-items:center;gap:15px;width:100%;padding:15px 16px;background:transparent;color:var(--ink);border:none;border-radius:0}
+a.settings-row{box-sizing:border-box;text-decoration:none}
 .settings-row+.settings-row{border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
 .settings-row span{margin-left:auto;color:var(--subtle)}
 body:not(.reading) dialog{background:var(--bg);color:var(--ink)}
@@ -95,3 +96,24 @@ body:not(.reading) .browse-header h1{grid-column:2;font-size:18px;text-align:cen
 #storage-alert button{margin-inline-start:.6em}
 
 .book-sources dt{font-weight:600;margin-top:1em}.book-sources dd{margin:.35em 0 0;overflow-wrap:anywhere}.book-sources a{color:inherit;text-underline-offset:.15em}.book-detail>.source-button{margin-top:1em}
+
+.reader-sheet.reader-letter-sheet{background:var(--bg);color:var(--ink);color-scheme:light}
+.reader-letter-sheet .sheet-head>button{background:var(--paper);color:var(--ink)}
+body.night .reader-letter-sheet{color-scheme:dark}
+.reader-letter {color:var(--ink);font-size:15px;line-height:1.55}
+.reader-letter p {margin:.45em 0 1em}
+.reader-letter .letter-verse {font-family:var(--reader-font,serif);font-size:1.35em;letter-spacing:.09em}
+.reader-letter label {display:grid;gap:4px;margin:9px 0;font-size:14px}
+.reader-letter :is(select,input,textarea) {box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:7px;color:var(--ink);background:var(--bg);font:inherit;font-size:16px}
+.letter-actions {display:flex;flex-wrap:wrap;gap:8px}
+.reader-letter :is(.letter-actions a,button) {display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border:0;border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--ink);background:var(--paper);font:inherit}
+.reader-letter .letter-actions a {color:var(--bg);background:var(--ink)}
+.reader-letter small {display:block;color:var(--subtle,var(--ink));margin-top:8px}
+.reader-letter [role=status]:not(:empty) {margin-top:8px}
+
+.reader-letter [hidden],.reader-letter .letter-check[hidden]{display:none}
+.reader-letter .letter-check{display:flex;align-items:center;gap:8px;min-height:44px;margin:4px 0}
+.reader-letter .letter-check input{width:18px;height:18px;padding:0}
+.reader-letter .letter-citation{border-inline-start:2px solid var(--line);padding-inline-start:12px;margin-bottom:12px}
+.reader-letter [role=status] textarea{display:block;margin-top:6px;min-height:80px}
+.reader-letter a:not(.letter-actions a){color:inherit}

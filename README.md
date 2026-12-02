@@ -6,7 +6,7 @@ Free, local-first classical Chinese reader with vertical typography, full-text s
 
 ## 立即体验 / Try online
 
-**[在线阅读子衿古籍](https://guji.wuyunliuqi.top/)** · [全部50部古籍书目](https://guji.wuyunliuqi.top/catalogue/) · [《黄帝内经》在线阅读](https://guji.wuyunliuqi.top/#read/huangdi-neijing) · [《千字文》详情与下载](https://guji.wuyunliuqi.top/catalogue/qianziwen/)
+**[在线阅读子衿古籍](https://guji.wuyunliuqi.top/)** · [当前全部馆藏书目](https://guji.wuyunliuqi.top/catalogue/) · [《黄帝内经》在线阅读](https://guji.wuyunliuqi.top/#read/huangdi-neijing) · [《千字文》详情与下载](https://guji.wuyunliuqi.top/catalogue/qianziwen/)
 
 直接打开浏览器即可免费阅读，不需要注册。手机与电脑均可使用。个人书架、阅读进度和笔记保存在浏览器本地。
 
@@ -14,6 +14,7 @@ Free, local-first classical Chinese reader with vertical typography, full-text s
 
 - **古籍竖排：** 右起竖排，保留注疏、标点和原文位置；支持简繁切换与七种字体。
 - **书库和检索：** 经史子集佛道分类、书单、全馆藏全文检索，可定位至章句。
+- **书友来信：** 设置页可撰写荐书、勘误和使用建议，按需附上篇章与出处。在 GitHub 公开提交需登录。
 - **个性化阅读：** 字号、纸色、版框、界栏、日夜样式，适配手机与桌面。
 - **个人读书：** 书签、选文、笔记、摘录及本地备份，不要求登录。
 - **开放分享：** 生成竖排摘录图，支持 TXT、EPUB 下载；按原许可保留版本、来源及署名。
