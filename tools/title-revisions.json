@@ -1,0 +1,524 @@
+{
+  "kr-kr3a0016": {
+    "current": "3324d8d241e34ffb3736cb22d42854896a6a469ff684a33e3881701f44f181da",
+    "previous": "9b6489333986de08594d1c00097b5ebc5a2e7e5f0fbc245c25277ab49c52700d",
+    "titles": {
+      "juan-000": "序"
+    }
+  },
+  "kr-kr3c0003": {
+    "current": "20b4d088bae76101083790e8770ff3d4966b774dd3bbe42b5df425bbf295e869",
+    "previous": "74d96af899dc7fa14e02fe7914f7e1ae28d0fd056c2a84b6fdd5a69e836dc336",
+    "titles": {
+      "juan-000": "序"
+    }
+  },
+  "kr-kr3e0100": {
+    "current": "14a64f7c76aa488915c21fc324a7fb8676a561f299acec1279210de770805279",
+    "previous": "9382b8b2f8921361990803387b67b4156258c30c7a6679d245d9f2baf4b9e94f",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3f0001": {
+    "current": "671843ffc98e79db89eb2818799881f7502f46387b72803ddfb012d72039c568",
+    "previous": "0097b57e9ae0dc4b7aae4c18fece812a9d6cb745fb2ee1332e6b7e36560ec5e1",
+    "titles": {
+      "juan-000": "卷首",
+      "juan-001": "卷1",
+      "juan-002": "卷2"
+    }
+  },
+  "kr-kr3f0032": {
+    "current": "fcd0ccfddd7feedfdf52873327570dcda8f73352963fb1f771e90d351bad6123",
+    "previous": "38489457ff7c1aec07abd01e734564764a135aa72beed764cd174be115a26322",
+    "titles": {
+      "juan-000": "卷首",
+      "juan-003": "卷3",
+      "juan-005": "卷5",
+      "juan-006": "卷6",
+      "juan-007": "卷7",
+      "juan-008": "卷8",
+      "juan-010": "卷10"
+    }
+  },
+  "kr-kr3f0033": {
+    "current": "07d7464f6ca1cf8dfe68ee80154c37f358eb6267ef6d352f3e672f7ea37e4934",
+    "previous": "14a97f1abb06e8fe8112640279d3c504ebf011ef0a26ae6c5ed0f35433511647",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3h0002": {
+    "current": "382bd2aebf7846456ecc4d47dddd9abfd175fd05eff6c9fcf70c783b38bda8b1",
+    "previous": "e5e4559d6a10015c39c25e56597dd9ed985d4b9604c2b6ce5952e49c71ef43f9",
+    "titles": {
+      "juan-000": "卷首"
+    }
+  },
+  "kr-kr3j0004": {
+    "current": "1c85513fb504d7130cc5c858c5968738eb7da08472903d3c5ab8972cd7ced032",
+    "previous": "2091d5121f94994adaa0b74ac06e52e80dc4f9df8fd4c78786765f284b262d4d",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr4c0025": {
+    "current": "0c031d41694ce25458aefddee15377fd4801c27cf3258f3ab10addbca5437109",
+    "previous": "a15c48775d9fc41607525b66e33440f37a364b535b7329a9a8def122eeeea71e",
+    "titles": {
+      "juan-000": "卷首"
+    }
+  },
+  "kr-kr1f0003": {
+    "current": "c1beca7a6a073aa29ac509f2f7212914aca0249b4cdaeeca7c796af76bc1409e",
+    "previous": "d3a659c8447433c60609798599c8f69f02752689ea4dccd306b7a632c34a81fe",
+    "titles": {
+      "juan-000": "原序[孔安國]"
+    }
+  },
+  "kr-kr2g0008": {
+    "current": "3725972a918599aa045d2508003fdfb9f115dcc4d3bfb6d3904a87660fc63322",
+    "previous": "e64a07fcc5812c6fbdaaa06406615eed1fd45d9f4f0411ef64c54f1407143f7e",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr2g0018": {
+    "current": "5394a2e8e172954fac3faa546199960e45d96c4c5ddddeb4d7c87a437ba1306d",
+    "previous": "48fab35719e536c18caac045193d8d98379e78462c1bf083a244fc0dd7b4afd3",
+    "titles": {
+      "juan-000": "序"
+    }
+  },
+  "kr-kr2g0026": {
+    "current": "57119e9989571d2add4e2ca372a51175ff5491f04c7eb9361a0f7427b733c333",
+    "previous": "3b32cc9806fcffe9e8363a8ad3cb47fba0b34067ddfd5ec1d581bf75c2dac7df",
+    "titles": {
+      "juan-000": "序"
+    }
+  },
+  "kr-kr2k0093": {
+    "current": "dcf720b6e6cdea30efd488cc29283e6d988bdacffbd9e30fd850285215978447",
+    "previous": "b2a7fcbd91f53a103cef64b698f79464b53a400c660caa5ed5771c00b91404cf",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3f0038": {
+    "current": "43f6fcc4a0e2aa05a3bd85b15391fbd6a07821599d21719e996698604beb903c",
+    "previous": "bde86d7587d4cfc2e8d5f8fb8d45125f5e335b292bd90538b09986053bce5fa0",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3f0039": {
+    "current": "4feb0120884b5ff67d38fe880c021d94cebd147b1f297ea413f1c1efffd02ac0",
+    "previous": "9d5ffffd826a2cb921d67a3469b34ea1bf4b1f85f7f2e595719dc43e45b7271f",
+    "titles": {
+      "juan-000": "序"
+    }
+  },
+  "kr-kr3f0047": {
+    "current": "a7982bdfc9746fd360e153cd6bcc4d28348a9b9720ba426a266004c558820766",
+    "previous": "01be35bac0e77abcb810f291c86d105d2606225cb9a7f7959f2058f55442b6b6",
+    "titles": {
+      "juan-000": "序",
+      "juan-001": "卷一",
+      "juan-002": "卷二",
+      "juan-003": "卷三",
+      "juan-004": "卷四",
+      "juan-005": "卷五",
+      "juan-006": "卷六"
+    }
+  },
+  "kr-kr3h0010": {
+    "current": "9bed2f6e9363b634fc9af52a7ab2d6c04937331e227badba36aa815fb8e852b8",
+    "previous": "cbf80a282d20b404246fb629dd805a66575b1ba39d0a1a8f1e09677f78c50280",
+    "titles": {
+      "juan-000": "唐朝名畫録"
+    }
+  },
+  "kr-kr3h0012": {
+    "current": "ad7155f9a461879077a958b0850144b01cabc92cfecc61b82f604870d1f83a73",
+    "previous": "2c4da06a9a952cd0b78a0c36bd40f223514425ffb0edbd4177bf94b04bc2301e",
+    "titles": {
+      "juan-000": "卷首"
+    }
+  },
+  "kr-kr3h0023": {
+    "current": "55280d6beba33b34b99db418cba7bed1720daf9951800efedcec65a6c809dcba",
+    "previous": "2f7c424a0f54f7182e8ca8aac6c41f1ba48d37cafe1955d04ff7b81f274efa1f",
+    "titles": {
+      "juan-000": "寳章待訪録"
+    }
+  },
+  "kr-kr3h0038": {
+    "current": "a035830338809a0bf55afa627c9e07ee22fc2b7a97206670eb1a57dcab9919f9",
+    "previous": "d54be4538a85f80e9d64f69953da923dd405ad7ba9c517ab84bc567f524ad287",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3i0005": {
+    "current": "d918d79a1f5eed1055be0b320442199cb84f274c1e45c0dbc30d5a3449fbe66d",
+    "previous": "6c633933059f4187294a1688dcfc3da439c677325a09740914af3164d9114678",
+    "titles": {
+      "juan-000": "卷首"
+    }
+  },
+  "kr-kr3i0010": {
+    "current": "ea291c5152ccea9be653cc2cf4892ab70a98a4167ce04b4ff3577870b0007a96",
+    "previous": "3a61f902b5be6ea5bed9c6e1c119469b775329720c559042f71edd0925893fde",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3i0033": {
+    "current": "a4963f60b4006613d0ae59c0c5dccaa07446b95e64c6753df143ba93d2787955",
+    "previous": "9b091ebd05ade46eb980eaae89a200f5e8b9e99bccff1dfc56fc346dc1167c39",
+    "titles": {
+      "juan-000": "卷首"
+    }
+  },
+  "kr-kr3i0036": {
+    "current": "533ef409eedcd56cfbe3b3ba4dc791ca0a50fb34a1d4e409a5f6d37f008007d0",
+    "previous": "fd9dde1dd85b27ce475a0b70352016e564fa13310e41aa568ad4e7a41e66cb00",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3l0005": {
+    "current": "ac9e88e769a5973f974bb42f11a0b806d328b65ceb622908b0bf7e13fcefcf24",
+    "previous": "66027d389397b1392b3622f45372d6a439945bd024c15c354bbcff08a918e98d",
+    "titles": {
+      "juan-000": "次栁氏舊聞"
+    }
+  },
+  "kr-kr3l0024": {
+    "current": "9952d83a4f72e932d5ed77d0ef29853c13e570d0062d69698f6dc2f75f73f565",
+    "previous": "aa143a28cc98707dd84bbc096d1cdc39ba4b788d372b7d639e675bf34a20ad3c",
+    "titles": {
+      "juan-000": "賈氏譚録"
+    }
+  },
+  "kr-kr3l0037": {
+    "current": "36b3e9c6cfd5cf60a7dcad06e6317f200ebb6fae9ebd02dee795fd24b03b3566",
+    "previous": "412459fa4c6caf3362fab0c27ca559254bd936f5071e3985c75a407934e7260b",
+    "titles": {
+      "juan-000": "卷首",
+      "juan-011": "卷11",
+      "juan-012": "卷12"
+    }
+  },
+  "kr-kr3l0039": {
+    "current": "7c63252973dbdaafcb948788d8dffe2ed71ebbe92eb0a579e3b0a09f476e4d73",
+    "previous": "00e35e2297f77caa76469f63f734dac373ec824c082a0b75e724aac2cb63b87a",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3l0044": {
+    "current": "00e76679ba5d6003d9b74ad685f4ad6dae14d2f445065e1e3bcb7e61fcf65989",
+    "previous": "f067cddec6a673de89c67601ef11ed72e22fee4a83e5d2160b5a2e33aab7d721",
+    "titles": {
+      "juan-000": "卷首"
+    }
+  },
+  "kr-kr3l0058": {
+    "current": "0e9897e0ee510e54cc2dadc9feae25474ef1a82f60277c339e36db062ce04b39",
+    "previous": "870d171dde8ab4a7ea57d72cc635b3cb68076cf9a0cfacead2b80484f108d7d8",
+    "titles": {
+      "juan-000": "過庭録"
+    }
+  },
+  "kr-kr4c0099": {
+    "current": "aa0135322292bcd4ff5cf69234dcd60406fd4357fce95caa7a58452ed67a426b",
+    "previous": "6dc81d4eea7e878d17fecffe332830cd9dd1d5dabef06949f520b09cf4ce9167",
+    "titles": {
+      "juan-000": "叙"
+    }
+  },
+  "kr-kr4i0010": {
+    "current": "94997b88e9cf3c51fe7ed3757114a0f08ee5351dddd4f6317c6701e162be7fd8",
+    "previous": "49db46b97661726c6b8f88fea42446d1313877ee8606bcf8640a9fed58c4a352",
+    "titles": {
+      "juan-000": "臨漢隠居詩話"
+    }
+  },
+  "kr-kr4i0027": {
+    "current": "49b588161016464d051e3367dc393561d6ddf2fa32b02ae2700ac0b9d090e4df",
+    "previous": "9b4301309ccf5851650d8a49794208adeaf0a264fd44ccc41f31edbe18152826",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr4i0046": {
+    "current": "06eb5008a20fd71f278cbd99d9f097c2346e545f40bccc8c22afcebde165cf91",
+    "previous": "541870df06de22a7dc5629747ad0f182dae830889e5d5d358f4f30aa29cec1d2",
+    "titles": {
+      "juan-000": "文説"
+    }
+  },
+  "kr-kr4i0047": {
+    "current": "4a0f20ccc311488115db7e236fdb3e58ee88e9738ccdf4f2b2d2324113e00aa4",
+    "previous": "2d25ac3fa6de4a6653899b3a3c16cb5e9c0dd0fc0847abebd5b88676db21125e",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr4i0049": {
+    "current": "d2b0bf4004fd426fb31d578050184356a9d59153f07b09cf68d4456b88e7fc75",
+    "previous": "4fdcb05e746408cc9817642132f29abfeb178d4620702ffbb45361e60c7c249c",
+    "titles": {
+      "juan-000": "自序"
+    }
+  },
+  "kr-kr4i0052": {
+    "current": "a90a7d14eb6e7826574a428d2ebb5504dacc23988927ea07f135305dfbf7d444",
+    "previous": "4dd6ffa9613ae6949f108770e1c9ff1519e549ebd5ae9d8d2b2359369d250771",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr4i0061": {
+    "current": "60e1f284d1912793c9f5ff9a177c1b68180347a6a9db85857daa4533a89df331",
+    "previous": "93cca6ea40e52d1de7e26442331d0b6cfcbc82758fff8a7e3c9d17a16be23c5c",
+    "titles": {
+      "juan-000": "談龍録"
+    }
+  },
+  "kr-kr4j0028": {
+    "current": "7ff4a476efe7016a1aa815d60a9e44018398c357aa51b6baa47d60177f74b09e",
+    "previous": "e01fe5dbf1ff44c31d32a34df273aa5725d6387975507212ad869a79fe34ae5c",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr4j0052": {
+    "current": "eeb87c745531d0d31954e9c399f4f7d1cbb2b7f6ff610025270513b559925880",
+    "previous": "2cf449dd97dec94f187d4d016c71560c94f009c1e5371e3fff0e192de6e1b7e9",
+    "titles": {
+      "juan-000": "卷首",
+      "juan-001": "卷1",
+      "juan-002": "卷2",
+      "juan-003": "卷3",
+      "juan-004": "卷4",
+      "juan-005": "卷5",
+      "juan-006": "卷6",
+      "juan-007": "卷7"
+    }
+  },
+  "kr-kr1g0021": {
+    "current": "f8a5e48dc34663d33e9e777ab1ecd00e4e6480fbf6dda6b6055a0da332d986f1",
+    "previous": "e01c13a0710317857a40a43ef160fbdc0cdb8f9073a4c187199d64ceb7c9d651",
+    "titles": {
+      "juan-000": "卷首"
+    }
+  },
+  "kr-kr2e0008": {
+    "current": "39132a15507f4ecd95a438803bd6d55c0d18529e7e80933d3b20660057f53946",
+    "previous": "4a9f235f582568d3d6b88ecfbf22d63eddec6ddf2dccbf6ac644578fc06fa9f6",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr2e0009": {
+    "current": "95000d67b451c22550cea56b54b9b5f3f89f1f33a190936d5e7ecb973d5eb607",
+    "previous": "8a860fd65def777ff2a2a9c2a00cd982c0eb7b1efc9d2248c21640f3b56cc8ce",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr2e0013": {
+    "current": "c16bef6605b03d947478aade415d29eb31b66e260e28faf2bd9732796cc64f0a",
+    "previous": "fbc38092825106359c8dd3d6c7bd1827bf67e32593e14bb91425796671431818",
+    "titles": {
+      "juan-000": "序"
+    }
+  },
+  "kr-kr2k0105": {
+    "current": "97ebded0f173d27d260dd11929a687e1bc33feb096713f5252c1ce10d498b6ee",
+    "previous": "18f71c1f07e04e2357cb5eec58c8031e1d6df5accc769f4692981de78e3a2ab6",
+    "titles": {
+      "juan-000": "荆楚嵗時記"
+    }
+  },
+  "kr-kr2k0107": {
+    "current": "3b0b7b90fced844871318412af1bc6fe062dd6d6560aa1046dce2b790401f8c6",
+    "previous": "14b777d3c282f5ab1add5eb8f1197697c7b3179df76fdfc42939f48a0175742d",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr2k0121": {
+    "current": "8b9601ea8d3d3aa5ad2854b474e4d196ef61515bf906cff1edffad30e7bb03c3",
+    "previous": "e5dbbc60919706644992d1ed6e813d67b9ed57883af4cf3b71e6f84f00b0df25",
+    "titles": {
+      "juan-000": "卷首"
+    }
+  },
+  "kr-kr2k0133": {
+    "current": "1a1e056cf5770afddaf45ebcfa8614cff38b6aa9a6009aae57cb0d1c70bbeb41",
+    "previous": "a126666560905d09b76ed183b3affda1d579a66c0d2b6da66db9251dc4da724b",
+    "titles": {
+      "juan-000": "逰城南記"
+    }
+  },
+  "kr-kr3a0038": {
+    "current": "edfadb195a6056946c84abbf08e65bb844d3c060f7e04ec5b75ae5ec6e76eeee",
+    "previous": "9cdc888ce1cc91c0cb35a3fddb3efc09470f837c27676179ace0b6b3d7ed0d09",
+    "titles": {
+      "juan-000": "原叙"
+    }
+  },
+  "kr-kr3a0049": {
+    "current": "4b4697957df6f6698cb4b3012037052d462e28c53040aef5aad8c79c5ea9c601",
+    "previous": "c35992c51b207f2074eec7cbe82a304f519d40f3a044e8ac2558cfe24064a7c8",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3a0055": {
+    "current": "e120a2f0ac0c6cc519304807a5e2900ac708e154a26c22e03f1fb1d5c844160b",
+    "previous": "7ef4453f5b6cbb2d4bbdabf7d21ae160ab8f3a9f6f8b34cebdb4e9ce8c5c36f0",
+    "titles": {
+      "juan-000": "自序"
+    }
+  },
+  "kr-kr3a0065": {
+    "current": "c90260cdc01dfa2fa521c17c8a48dad47b8c2f69d677919bb763e54a99dd66d8",
+    "previous": "f714296659fdb08afff5dd051debb322817117c52206979c50578a618cd9b745",
+    "titles": {
+      "juan-000": "卷首",
+      "juan-001": "卷1",
+      "juan-002": "卷2"
+    }
+  },
+  "kr-kr3a0073": {
+    "current": "90138424cb69eebf8046570b5c7aa391a125f2f8daf08186994f38846cd05450",
+    "previous": "43d9fa28ea1d8fb22b4c9c07fab036fe9bcded9248f5df3a2ce40d0681436247",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3a0074": {
+    "current": "5b9fbaf68831e22540cfb7eabb5a5215cc55f81c6b4d38dcbff1f4d12726fed0",
+    "previous": "e55a947fcaebac7ee6031b01f75d888b3002b0ea59d1827ca5ea35b3e93b5917",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3a0076": {
+    "current": "dbb4186b2fc9cba5b6b257095872ba243fe0e93730d171518d8d342b32e4a3e9",
+    "previous": "5eb49e0c1a4fa663d43e9a140bdcc558dd40f281ce5f4ca43a16f9914db1653c",
+    "titles": {
+      "juan-000": "内訓"
+    }
+  },
+  "kr-kr3a0082": {
+    "current": "a285d8375db706c2c46fae7aaa255fd322b328cb0fd7875482574bdfa50f8902",
+    "previous": "cc5ec2ebdaaf51f6433c29e1978717ae7ebc308f2560ed749b99c478ef06b1d2",
+    "titles": {
+      "juan-000": "楓山語録"
+    }
+  },
+  "kr-kr3a0095": {
+    "current": "2fbdc946308b2b3debe930c946fa8c55b9b30b225e74c295879fc1084410419c",
+    "previous": "e5574eb91d4ee138ea591be69a4abb7a0f90324123cf770cd8051349472ba515",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3a0100": {
+    "current": "c314c570c405f877cb5e9baf92624d1db89a5861e502c7aa170f34c6cb30b0cf",
+    "previous": "42a4632a9d3c2cace39c88a43e47148dab2bb9a3cc07a9d99a2b905f26b1ac80",
+    "titles": {
+      "juan-000": "跋"
+    }
+  },
+  "kr-kr3e0011": {
+    "current": "9e9aebae1555609a3b823d76698e899aeb4806cafba9018fc656d1435f728e16",
+    "previous": "f34b9b22e6b2d50bb32a90e6af283972eb4f1c0487a61474a13e373740526d52",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3e0023": {
+    "current": "5e14c883c29522078be1da58225dfaa4e54b90c32d2976aa7bb1cb97100aafc3",
+    "previous": "6c016c9a6bf0b020c94a7613fbb8ba37b0329c28602e236295fc1a1653f66a95",
+    "titles": {
+      "juan-000": "自序"
+    }
+  },
+  "kr-kr3e0047": {
+    "current": "adc07a2c22ceed24506a87c77cea45b8bf82b9512980aae0abb3fc63f1a35190",
+    "previous": "dcee24a275430bba2551b570c08dcab8c7ffbd3edb7ec77f7288cee11a6f291e",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3e0098": {
+    "current": "b74b36e215fab64f82e328b1ac70987965c7f427062ba4222dbe5b95265eb715",
+    "previous": "afbe57faf8bba5ba04958cea04867e5d6bac9bf52b2d16dc840606cdedd8bfbd",
+    "titles": {
+      "juan-000": "神農本草經百種録"
+    }
+  },
+  "kr-kr3e0099": {
+    "current": "53abfb48652ee87cd8f117c52a2cb2d8480ac0b20b3249ccfe09862890fe99d3",
+    "previous": "65c52f461ceee445ec3733e03233c2519902a31334d23009747f0e590e1a2395",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3j0001": {
+    "current": "32b2969356d1943b9b3e8edd8669b348ad4fdbbdcc8d56f71f471e8fbc1ab2a5",
+    "previous": "64e7b291c97ff2773fbe71c8eba1ab608ebf560f763d9528c833e4c8016a3b56",
+    "titles": {
+      "juan-000": "進鬻子表"
+    }
+  },
+  "kr-kr3j0022": {
+    "current": "e043524e463701b733d484eb3b0d3ecedad53901fada317a5f7fa7bff13630fa",
+    "previous": "806f5cd8d89c6869fa25c8d39dfbc235619b87bf0e771d4ec25dae60110628a8",
+    "titles": {
+      "juan-000": "自序"
+    }
+  },
+  "kr-kr3j0058": {
+    "current": "f990d3eb1188470da0b92241e0f268a18ff8f0ba4ef1c98d651d4e10d565f0bf",
+    "previous": "59e03ea7286be6ecb7bc368acef9ea1de33a72bf7b8061246cea6af513bae8f6",
+    "titles": {
+      "juan-000": "原序"
+    }
+  },
+  "kr-kr3j0088": {
+    "current": "267356b48767bba20e3f20b8b2a692ee91cdee874ce1bb0f5ae65c94a2b1b165",
+    "previous": "fec074ae6a7a50e9592cf7aae9823d3ffb6ece884fd3fb6d8919e12cd19f59ff",
+    "titles": {
+      "juan-000": "東原録"
+    }
+  },
+  "kr-kr3j0125": {
+    "current": "c319f4c2710963b0ba26c97e220717ae345087915897b3d620c398a17b4ce05f",
+    "previous": "2b2f7b5595bb80054ed792ff51e4d6545053200813a0d465fda8e652f3812873",
+    "titles": {
+      "juan-000": "祛疑説"
+    }
+  },
+  "kr-kr3l0083": {
+    "current": "1bc5908a74704ac877e20957fe8f4ea1b14b5e10529c3d5c16db151e30b66d47",
+    "previous": "256f63d78f0d5bbd62b22409e1db2171e86cc6d97eb42dbe3b582a9cab5aaca9",
+    "titles": {
+      "juan-000": "卷首"
+    }
+  },
+  "kr-kr3l0115": {
+    "current": "aac9a1d4c2a6e3f2c6ca99a1671a2afff75627e31785600040c0ebdf26cd5612",
+    "previous": "a03f64af498a2667ea875838a39ab143c806684cd2fa5c550189edec45544616",
+    "titles": {
+      "juan-000": "目録"
+    }
+  }
+}

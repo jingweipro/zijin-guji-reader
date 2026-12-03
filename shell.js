@@ -37,6 +37,7 @@ function shellSvg(path,fill=false){
  return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
 }
 const shellSymbols={
+ letter:'M3 5h18v14H3z M3 6l9 7 9-7',
  search:'M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
  back:'m14 5-7 7 7 7',group:'M4 3h16v6H4z M4 14h16v6H4z',
  archive:'M12 3v12m-5-5 5 5 5-5 M4 15v6h16v-6',
@@ -204,11 +205,125 @@ function toggleShelf(id){
 function settingsRow(symbol,title,action){
  return '<button class="settings-row" onclick="'+action+'">'+shellSvg(shellSymbols[symbol])+title+'<span>›</span></button>'
 }
+function openSharingProjects(){
+ const projects=[
+  ['阅读器源码','https://github.com/jingweipro/zijin-guji-reader','AGPL-3.0 · 自建与二次开发'],
+  ['开放古籍数据','https://github.com/jingweipro/zijin-guji-data','逐书查看许可与底本'],
+  ['非商业古籍数据','https://github.com/jingweipro/zijin-guji-noncommercial','CBETA · CC BY-NC-SA 4.0']
+ ];
+ const links=projects.map(([title,url,desc])=>'<p><a class="source-button" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' ↗</a> · '+esc(desc)+'</p>').join('');
+ openSheet('开源与古籍开放','<p>子衿古籍长期免费。欢迎阅读、下载、研究、校勘与自建书库。程序与古籍分别授权，请保留各书原始权利人署名、出处及许可。</p>'+links);
+}
+const hasCatalogueIndex=false;
+function catalogueSettingsLink(){
+ return hasCatalogueIndex?'<a class="settings-row" href="catalogue/">'+shellSvg(shellSymbols.archive)+'书目与下载<span aria-hidden="true">›</span></a>':'';
+}
 function renderSettings(){
  app.innerHTML='<header><h1>设置</h1></header><div class="settings-block">'+
  settingsRow('group','分组管理','showGroups()')+settingsRow('archive','读者数据备份与恢复','storagePanel()')+'</div><div class="settings-block">'+
  settingsRow('theme',state.night?'夜间外观 · 已开启':'夜间外观 · 已关闭','state.night=!state.night;save();render()')+
- settingsRow('archive','勘误记录','correctionsPanel()')+settingsRow('help','阅读操作','readingHelp()')+'</div><div class="settings-block">'+settingsRow('source','文本来源','sources()')+'</div>';
+ settingsRow('archive','勘误记录','correctionsPanel()')+settingsRow('help','阅读操作','readingHelp()')+'</div><div class="settings-block">'+catalogueSettingsLink()+settingsRow('source','文本来源','sources()')+settingsRow('source','开源与古籍开放','openSharingProjects()')+'</div><div class="settings-block">'+settingsRow('letter','书友来信','openReaderLetter()')+'</div>';
+}
+// Public channels maintained by the project. Enable optional channels after verifying them.
+const readerContact = Object.freeze({
+ issues: 'https://github.com/jingweipro/zijin-guji-reader/issues/new',
+ email: '',
+ groupUrl: ''
+});
+function openReaderLetter(contact=readerContact,correction=null){
+ const categories=['古籍荐读','古籍勘误','意见与建议','交流与合作'];
+ const email=/^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(contact.email)?contact.email:'';
+ const issues=safeExternalUrl(contact.issues),group=safeExternalUrl(contact.groupUrl);
+ openSheet('书友来信','<div class="reader-letter"><p class="letter-verse">青青子衿，悠悠我心。</p>'+
+  '<p>若有想读的书、待校的字，或愿一同整理古籍，欢迎来信。</p>'+
+  '<label>来信主题<select id="letter-kind">'+categories.map(k=>'<option>'+k+'</option>').join('')+'</select></label>'+
+  '<label>来信内容<textarea id="letter-body" rows="3" maxlength="6000" placeholder="写下您的发现或建议"></textarea></label>'+
+  '<label class="letter-check"><input type="checkbox" id="letter-attach">附上书目与篇章</label>'+
+  '<div class="letter-citation" hidden><label>馆藏书目<select id="letter-book"><option value="">请选择</option></select></label>'+
+  '<small id="letter-edition"></small><label>篇章<select id="letter-chapter"><option value="">不指定篇章</option></select></label>'+
+  '<label>原文位置（选填）<input id="letter-position" maxlength="300"></label>'+
+  (correction?'<label class="letter-check" hidden><input type="checkbox" id="letter-quote">附上选中原文</label>':'')+'</div>'+
+  '<div class="letter-actions">'+(issues?'<a id="letter-issue" target="_blank" rel="noopener noreferrer">在 GitHub 公开反馈 ↗</a>':'')+
+  '<button id="letter-copy">复制来信</button></div>'+
+  (issues?'<small>打开 GitHub 会带入草稿。提交需登录，发布后所有人可见。</small>':'')+
+  (email?'<p><a id="letter-mail">写邮件</a> · <button id="letter-address">复制邮箱</button> '+esc(email)+'</p>':'')+
+  (group?'<p><a href="'+esc(group)+'" target="_blank" rel="noopener noreferrer">书友交流群 ↗</a></p>':'')+
+  '<div id="letter-status" role="status"></div>'+(correction?'<button id="letter-back">返回本机勘误</button>':'')+'</div>');
+ box.classList.add('reader-letter-sheet');
+ const form=box.querySelector('.reader-letter'),get=name=>form.querySelector('#letter-'+name);
+ const attach=get('attach'),booklet=get('book'),chapter=get('chapter'),position=get('position'),quote=get('quote');
+ const evidence=correction?.evidence,first=evidence?.parts[0],last=evidence?.parts.at(-1);
+ const selected=()=>attach.checked?catalogue.find(b=>b.id===booklet.value):null;
+ const original=()=>evidence && selected()?.id===evidence.bookId && chapter.value===first.chapterId;
+ let generation=0;
+ function fillBooks(){
+  if(booklet.options.length!==1)return;
+  for(const b of catalogue)booklet.add(new Option(b.title+' · '+(b.byline||b.author||b.id),b.id));
+ }
+ function draft(){
+  const entry=selected(),src=original()?evidence:entry;
+  const reference=entry?['《'+src.title+'》',src.edition,src.editionId,src.contentVersion,entry.id].filter(Boolean).join(' · '):'';
+  const location=entry&&chapter.value?'篇章 '+chapter.selectedOptions[0].text+'（'+chapter.value+'）':'';
+  return {title:'【'+get('kind').value+'】'+(entry?'《'+entry.title+'》':'子衿古籍'),
+   body:[get('body').value.trim(),reference,location,entry&&position.value.trim(),original()&&quote.checked&&evidence.quote].filter(Boolean).join('\n\n')};
+ }
+ function refresh(){
+  const own=original(),entry=selected();
+  if(quote){quote.parentElement.hidden=!own;if(!own)quote.checked=false}
+  const src=own?evidence:entry;
+  get('edition').textContent=src?[src.edition,src.editionId,src.contentVersion].filter(Boolean).join(' · '):'';
+  const {title,body}=draft(),full=[title,body].filter(Boolean).join('\n\n');
+  // Long encoded selections exceed browser or email-handler URL limits. Keep the whole letter copyable.
+  let long=false;
+  if(issues){
+   const url=new URL(issues);url.searchParams.set('title',title);
+   if(body)url.searchParams.set('body',body);
+   if(url.href.length>7000){url.searchParams.delete('body');long=true}
+   get('issue').href=url.href;
+  }
+  if(email){
+   const address='mailto:'+email+'?subject='+encodeURIComponent(title),link=address+'&body='+encodeURIComponent(body);
+   get('mail').href=link.length>2000?address:link;if(link.length>2000)long=true;
+  }
+  get('status').textContent=long?'来信较长，请先复制完整来信，再粘贴到反馈页面或邮件。':'';
+  return full;
+ }
+ async function selectBook(initial=false){
+  const token=++generation,entry=selected();
+  chapter.replaceChildren(new Option('不指定篇章',''));position.value='';
+  if(initial && evidence && entry?.id===evidence.bookId){
+   chapter.add(new Option(first.chapterTitle,first.chapterId));chapter.value=first.chapterId;
+   position.value=first===last?'原文 UTF-16 偏移 '+first.start+'–'+first.end:
+    first.chapterTitle+'（'+first.chapterId+'） '+first.start+' 至 '+last.chapterTitle+'（'+last.chapterId+'） '+last.end+' · UTF-16 偏移';
+  }
+  refresh();if(!entry)return;
+  try{
+   const rows=await ensureBookDirectory(bookIndex(entry.id));
+   if(token!==generation || !form.isConnected)return;
+   for(const c of rows)if(!initial || c.id!==first?.chapterId)chapter.add(new Option(c.title,c.id));
+  }catch{if(token===generation && form.isConnected)get('status').textContent='篇章目录暂未载入，可在原文位置栏手填卷篇。'}
+ }
+ attach.onchange=()=>{form.querySelector('.letter-citation').hidden=!attach.checked;if(attach.checked)fillBooks();refresh()};
+ booklet.onchange=()=>selectBook();
+ chapter.onchange=()=>{position.value='';refresh()};
+ form.oninput=refresh;
+ async function copy(value){
+  const status=get('status');
+  try{await navigator.clipboard.writeText(value);status.textContent='已复制';}
+  catch{
+   const fallback=document.createElement('textarea');fallback.readOnly=true;
+   fallback.setAttribute('aria-label','请手动复制');fallback.value=value;
+   status.replaceChildren('请选中并复制以下文字',fallback);fallback.focus();fallback.select();fallback.setSelectionRange(0,value.length);
+  }
+ }
+ get('copy').onclick=()=>copy(refresh());
+ if(email)get('address').onclick=()=>copy(email);
+ if(correction){
+  attach.checked=true;attach.onchange();booklet.value=evidence.bookId;
+  get('kind').value='古籍勘误';
+  get('body').value=[correction.type,correction.suggestion].filter(Boolean).join('\n');
+  get('back').onclick=correction.back;selectBook(true);
+ }else refresh();
 }
 function readingHelp(){
  modal('阅读操作','<p>在书架点书封进入阅读。轻点正文唤出工具，使用目录跳到指定篇章。字体面板可调字号、简繁和注疏，样式面板可调版框、界栏和纸色。</p>');

@@ -24,6 +24,7 @@ const assets='index.html app.js shell.js study.js fonts.css shell.css study.css 
 for(const f of assets)add(f,await readFile(path.join(root,f)));
 const index=createSearchIndex(files.get('shell.js').toString());
 const seen=new Set();
+const revisions=JSON.parse(await readFile(path.join(root,'tools/title-revisions.json'),'utf8'));
 for(const dir of args){
  const src=await realpath(dir);
  const catalogue=JSON.parse(await readFile(path.join(src,'catalog-sharing.json'),'utf8'));
@@ -32,7 +33,7 @@ for(const dir of args){
   if(selected&&b.id!==selected)continue;
   assert(validId(b.id)&&!seen.has(b.id),'Invalid or duplicate book');
   const id=b.id,base='books/'+id+'/';
-  assert(['CC BY 4.0','CC BY-SA 4.0','MIT','CC BY-NC-SA 4.0'].includes(b.licence),'Unknown license');
+  assert(['CC BY 4.0','CC BY-SA 4.0','MIT','CC0-1.0','CC BY-NC-SA 4.0'].includes(b.licence),'Unknown license');
   const entries=new Map(b.files.map(x=>[x.path,x]));assert(entries.size===b.files.length);
   async function checked(name){
    const e=entries.get(name);assert(e,'Missing '+name);
@@ -65,6 +66,13 @@ for(const dir of args){
   }
   // Comparison texts are intentionally not distributed by the data repositories.
   delete meta.witness;
+  const revision=revisions[id];
+  if(revision?.current===meta.contentSha256){
+    const previous={...content,chapters:content.chapters.map(c=>
+      Object.hasOwn(revision.titles,c.id)?{...c,title:revision.titles[c.id]}:c)};
+    assert.equal(sha256(serialize(previous)),revision.previous,'Invalid coordinate predecessor '+id);
+    meta.positionPredecessor=revision.previous;
+  }
   const readingIndex=index.index(meta,content);
   books.push(readingIndex?{...meta,readingIndex}:meta);seen.add(id);
   add(base+'meta.json',serialize(meta));add(base+'content.json',raw);
@@ -78,12 +86,6 @@ const searchHash=index.finish(add);
 let html=files.get('index.html').toString();
 assert(html.includes('name="guji-search-index" content=""'));
 files.set('index.html',Buffer.from(html.replace('name="guji-search-index" content=""','name="guji-search-index" content="'+searchHash+'"')));
-const sections=new Map();
-for(const b of books){if(!sections.has(b.section))sections.set(b.section,[]);sections.get(b.section).push(b.id)}
-const lists=[...sections].map(([name,ids],i)=>({id:'section-'+i,name,ids}));
-let browse=files.get('library/browse.js').toString();
-assert(browse.includes('const localLists = [];'));
-files.set('library/browse.js',Buffer.from(browse.replace('const localLists = [];','const localLists = '+JSON.stringify(lists)+';')));
 assert(files.size<20000,'Too many static assets');
 await mkdir(out,{recursive:false});
 for(const [name,bytes] of files){const dest=path.join(out,name);await mkdir(path.dirname(dest),{recursive:true});await writeFile(dest,bytes,{flag:'wx'})}

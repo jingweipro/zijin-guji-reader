@@ -5,6 +5,10 @@ const GujiStorage = (() => {
     current: 'zijin-reader-v1.5', previous: 'zijin-reader-before-import'
   });
   const format = 'zijin-guji.reader';
+  function samePositions(meta,evidence){
+    if(evidence.hash)return evidence.hash===meta.contentSha256 || evidence.hash===meta.positionPredecessor;
+    return evidence.legacy && evidence.version===meta.contentVersion;
+  }
   const recordLists = ['notes', 'studyBookmarks', 'studyLines'];
   const keyedMaps = ['places', 'anchors', 'progress'];
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
@@ -255,7 +259,7 @@ const GujiStorage = (() => {
       for(const p of records){
         const e=p.positionEvidence;
         if(!e){evidence(p,m,cs);continue}
-        const same=e.hash?e.hash===m.contentSha256:e.legacy && e.version===m.contentVersion;
+        const same=samePositions(m,e);
         // Missing blocks in a lazy directory mean "not read yet", not a changed quotation.
         const ci=cs.findIndex(c=>c.id===e.start?.chapterId);
         const ei=e.end?cs.findIndex(c=>c.id===e.end.chapterId):ci;
@@ -336,6 +340,6 @@ const GujiStorage = (() => {
       legacyRaw:()=>storage.getItem(keys.original)??storage.getItem(keys.legacy),
       get warning(){return warning}};
   }
-  return {open,keys};
+  return {open,keys,samePositions};
 })();
 if(typeof module!=='undefined' && module.exports)module.exports=GujiStorage;

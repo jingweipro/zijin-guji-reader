@@ -102,7 +102,7 @@ function restartProgress(id){
 function readBook(id,oldPage,offset){
  const saved=state.places?.[id],evidence=saved?.positionEvidence;
  const needsLegacyText=offset>0 || (!saved && state.anchors?.[id]>0) || saved?.legacyAbsoluteOffset ||
-  (evidence && (evidence.legacy || evidence.hash!==catalogue[id].contentSha256));
+  (evidence && (evidence.legacy || !GujiStorage.samePositions(catalogue[id],evidence)));
  if(needsLegacyText && needsText(id)){
   const task=loadForReading(id,()=>readBook(id,oldPage,offset));box.dataset.loading=loadToken;return task
  }

@@ -94,12 +94,18 @@ const GujiCorrections = (() => {
 function correctionOptions(values,all='') {
   return (all?'<option value="">'+esc(all)+'</option>':'')+values.map(v=>'<option>'+esc(v)+'</option>').join('');
 }
-function openCorrection(passage) {
+function openCorrection(passage,draft={}) {
   let evidence;
   try {evidence=GujiCorrections.anchor(catalogue[passage.book],getChapters(passage.book),passage)}
   catch(e){studyFeedback(e.message);return}
-  openSheet('古籍勘误','<form id="correction-form" class="study-editor correction-form"><small>'+esc(evidence.title)+' · '+esc(evidence.parts[0].chapterTitle)+'</small><blockquote>'+esc(evidence.quote)+'</blockquote><label>问题类型<select name="type">'+correctionOptions(GujiCorrections.types)+'</select></label><label>说明或建议读法<textarea name="suggestion" rows="3" maxlength="6000"></textarea></label><small>保存到此浏览器，可在设置中导出转交。集中提交尚未启用。</small><p role="alert"></p><button class="study-primary">保存勘误</button><button type="button" onclick="closeSheet()">取消</button></form>');
+  openSheet('古籍勘误','<form id="correction-form" class="study-editor correction-form"><small>'+esc(evidence.title)+' · '+esc(evidence.parts[0].chapterTitle)+'</small><blockquote>'+esc(evidence.quote)+'</blockquote><label>问题类型<select name="type">'+correctionOptions(GujiCorrections.types)+'</select></label><label>说明或建议读法<textarea name="suggestion" rows="3" maxlength="6000"></textarea></label><small>可保存到本机，或把选文位置带入书友来信。</small><p role="alert"></p><button class="study-primary">保存勘误</button><button type="button" id="correction-letter">用此定位写信</button><button type="button" onclick="closeSheet()">取消</button></form>');
   const form=document.querySelector('#correction-form');
+  if(draft.type)form.elements.type.value=draft.type;
+  form.elements.suggestion.value=draft.suggestion||'';
+  form.querySelector('#correction-letter').onclick=()=>{
+    const type=form.elements.type.value,suggestion=form.elements.suggestion.value;
+    openReaderLetter(readerContact,{evidence,type,suggestion,back:()=>openCorrection(passage,{type,suggestion})});
+  };
   const id=studyKey(),created=Date.now();
   form.onsubmit=e=>{
     e.preventDefault();
