@@ -326,8 +326,57 @@ function showToc(reset=true){
    }else if(tocPart===part)html+=chapterList.map((c,n)=>c.part===part?tag(c.title,'goLocation(book,{chapter:'+n+',offset:0})',2,n===activeChapter):'').join('')
   }}else html+=chapterList.map((c,n)=>tag(c.title,'goLocation(book,{chapter:'+n+',offset:0})',1,n===activeChapter)).join('')
  }
- openSheet('目录','<div class="toc-strip">'+html+'</div>');
+ const figures=chapterList[activeChapter]?.figures;
+ const figuresButton=figures?.length ? '<button type="button" id="chapter-figures">本篇图表 · '+figures.length+'</button>' : '';
+ openSheet('目录','<div class="toc-strip">'+html+'</div>'+figuresButton);
+ if(figuresButton)box.querySelector('#chapter-figures').onclick=()=>showChapterFigures(activeChapter);
  if(reset)box.querySelector('.current')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function showChapterFigures(chapterIndex) {
+ const chapter=chapterList[chapterIndex], edition=catalogue[book];
+ if(!chapter?.figures?.length)return;
+ openSheet(chapter.title+' · 图表','<div class="chapter-figures"></div>');
+ const paper=getComputedStyle(app.querySelector('.reading-room'));
+ box.classList.add('figure-sheet');
+ box.style.setProperty('--figure-paper',paper.getPropertyValue('--paper'));
+ box.style.setProperty('--figure-ink',paper.getPropertyValue('--ink'));
+ const list=box.querySelector('.chapter-figures');
+ for(const item of chapter.figures) {
+  const figure=document.createElement('figure');
+  list.append(figure);
+  const add=(tag,text)=>{
+   const node=document.createElement(tag);node.textContent=text;figure.append(node);return node
+  };
+  add('h3',item.title);
+  if(item.caption)add('figcaption',item.caption);
+  const w=item.witness,asset=item.image;
+  if(asset?.approved===true && /^[0-9a-f]{64}$/.test(asset.sha256)) {
+   const panel=add('div','');panel.className='figure-viewport';
+   const button=document.createElement('button');
+   button.setAttribute('aria-label','放大'+item.title);
+   button.setAttribute('aria-pressed','false');
+   const img=document.createElement('img');
+   img.alt=item.title;img.loading='lazy';img.decoding='async';
+   img.onerror=()=>{panel.textContent='本地影像未能载入，可查看下方影印出处。'};
+   img.src='books/'+encodeURIComponent(edition.id)+'/figures/'+asset.sha256+'.png';
+   panel.append(button);button.append(img);
+   button.onclick=()=>{
+    const zoom=panel.classList.toggle('figure-zoom');
+    button.setAttribute('aria-pressed',String(zoom));
+    button.setAttribute('aria-label',(zoom?'缩小':'放大')+item.title)
+   };
+   const rights=add('p',asset.credit+' · ');
+   const link=document.createElement('a');
+   link.textContent=asset.licence;link.href=safeExternalUrl(asset.rightsUrl);link.rel='noreferrer';link.target='_blank';rights.append(link)
+  }else add('p',item.omission || '此页尚缺图像。');
+  const source=add('a',w.edition+' · '+w.volume+'第'+w.leaf+'叶'+(w.side==='a'?'正':'背')+' · 影印第'+w.page+'页');
+  source.href=safeExternalUrl(w.sourceUrl);source.rel='noreferrer';source.target='_blank';
+  const anchor=item.anchor,block=chapter.blocks[anchor.blockIndex];
+  if(!block?.[anchor.field]?.startsWith(anchor.quote,anchor.startUtf16))continue;
+  const previous=chapter.blocks.slice(0,anchor.blockIndex).reduce((n,b)=>n+(b.main??b.note).length,0);
+  const locate=add('button','回到「'+anchor.quote+'」');
+  locate.onclick=()=>goLocation(book,{chapter:chapterIndex,offset:previous+anchor.startUtf16})
+ }
 }
 function choosePart(i){const part=[...new Set(chapterList.map(c=>c.part).filter(Boolean))][i];tocPart=tocPart===part?'':part;showToc(false)}
 document.addEventListener('keydown',e=>{

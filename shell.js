@@ -212,7 +212,8 @@ function openSharingProjects(){
   ['非商业古籍数据','https://github.com/jingweipro/zijin-guji-noncommercial','CBETA · CC BY-NC-SA 4.0']
  ];
  const links=projects.map(([title,url,desc])=>'<p><a class="source-button" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' ↗</a> · '+esc(desc)+'</p>').join('');
- openSheet('开源与古籍开放','<p>子衿古籍长期免费。欢迎阅读、下载、研究、校勘与自建书库。程序与古籍分别授权，请保留各书原始权利人署名、出处及许可。</p>'+links);
+ const catalogueLink=hasCatalogueIndex?'<p><a class="source-button" href="catalogue/">在本站查书与下载 TXT、EPUB</a></p>':'';
+ openSheet('开源与古籍开放',catalogueLink+'<p>子衿古籍长期免费。欢迎阅读、下载、研究、校勘与自建书库。程序与古籍分别授权，请保留各书原始权利人署名、出处及许可。</p>'+links);
 }
 const hasCatalogueIndex=false;
 function catalogueSettingsLink(){
@@ -225,9 +226,10 @@ function renderSettings(){
  settingsRow('archive','勘误记录','correctionsPanel()')+settingsRow('help','阅读操作','readingHelp()')+'</div><div class="settings-block">'+catalogueSettingsLink()+settingsRow('source','文本来源','sources()')+settingsRow('source','开源与古籍开放','openSharingProjects()')+'</div><div class="settings-block">'+settingsRow('letter','书友来信','openReaderLetter()')+'</div>';
 }
 // Public channels maintained by the project. Enable optional channels after verifying them.
+const officialContactEmail='';
 const readerContact = Object.freeze({
  issues: 'https://github.com/jingweipro/zijin-guji-reader/issues/new',
- email: '',
+ email: officialContactEmail,
  groupUrl: ''
 });
 function openReaderLetter(contact=readerContact,correction=null){
@@ -243,10 +245,10 @@ function openReaderLetter(contact=readerContact,correction=null){
   '<small id="letter-edition"></small><label>篇章<select id="letter-chapter"><option value="">不指定篇章</option></select></label>'+
   '<label>原文位置（选填）<input id="letter-position" maxlength="300"></label>'+
   (correction?'<label class="letter-check" hidden><input type="checkbox" id="letter-quote">附上选中原文</label>':'')+'</div>'+
-  '<div class="letter-actions">'+(issues?'<a id="letter-issue" target="_blank" rel="noopener noreferrer">在 GitHub 公开反馈 ↗</a>':'')+
-  '<button id="letter-copy">复制来信</button></div>'+
-  (issues?'<small>打开 GitHub 会带入草稿。提交需登录，发布后所有人可见。</small>':'')+
-  (email?'<p><a id="letter-mail">写邮件</a> · <button id="letter-address">复制邮箱</button> '+esc(email)+'</p>':'')+
+  (email?'<p class="letter-recipient">收件邮箱 <span>'+esc(email)+'</span> <button id="letter-address">复制邮箱</button></p>':'')+
+  '<div class="letter-actions">'+(email?'<a id="letter-mail">用邮件来信</a>':'')+'<button id="letter-copy">复制来信</button></div>'+
+  (email?'<small>在邮件应用中确认发送。也可复制邮箱和来信，用常用邮箱寄出。</small>':'')+
+  (issues?'<p class="letter-public"><a id="letter-issue" target="_blank" rel="noopener noreferrer">在 GitHub 公开反馈 ↗</a><small>需登录，提交后所有人可见。</small></p>':'')+
   (group?'<p><a href="'+esc(group)+'" target="_blank" rel="noopener noreferrer">书友交流群 ↗</a></p>':'')+
   '<div id="letter-status" role="status"></div>'+(correction?'<button id="letter-back">返回本机勘误</button>':'')+'</div>');
  box.classList.add('reader-letter-sheet');

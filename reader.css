@@ -56,3 +56,15 @@
 .point-actions{border-top:1px solid color-mix(in srgb,var(--rule) 30%,transparent)}
 .point-actions button{font-weight:600}.point-controls button:focus-visible,.point-controls button:hover{background:color-mix(in srgb,var(--rule) 16%,transparent)}
 @media(max-height:420px){.reader-tools .point-entry{bottom:4px}}
+
+.reader-sheet.figure-sheet { background: var(--figure-paper); color: var(--figure-ink); }
+.chapter-figures { writing-mode: horizontal-tb; }
+.chapter-figures figure { margin: 0 0 1.2rem; }
+.chapter-figures h3 { font: 600 1.15rem serif; margin: .55rem 0; }
+.chapter-figures figcaption, .chapter-figures p { margin: .5rem 0; line-height: 1.5; }
+.chapter-figures a { color: inherit; overflow-wrap: anywhere; }
+.chapter-figures figure > button { display: block; margin-top: .75rem; }
+.figure-viewport { overflow: auto; max-height: 55vh; margin-block: .5rem; }
+.figure-viewport button { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; cursor: zoom-in; }
+.figure-viewport img { display: block; width: 100%; height: auto; }
+.figure-zoom button { width: max-content; min-width: 175%; cursor: zoom-out; }

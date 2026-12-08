@@ -100,7 +100,7 @@ export function createSearchIndex(shell) {
         const size = chapter.blocks.reduce((n,b) => n+(b.note ?? b.main).length,0);
         if (length && length+size > 32000) flush();
         directory.push({id:chapter.id,title:chapter.title,part:chapter.part,shard:parts.length});
-        chunk.push({id:chapter.id, title:chapter.title, blocks:chapter.blocks});
+        chunk.push({id:chapter.id, title:chapter.title, blocks:chapter.blocks, figures:chapter.figures});
         length+=size;
       }
       if (chunk.length) flush();

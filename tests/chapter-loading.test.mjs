@@ -15,6 +15,7 @@ test('读取目录、单卷重试与完整离线数据在同一章节坐标系�
   const chapters=Array.from({length:5},(_,i)=>({
     id:'ch-'+i,title:'卷'+i,part:'上卷',blocks:[{main:String.fromCodePoint(0x20000+i).repeat(9000)},{note:'夹注'}]
   }));
+  chapters[0].figures=[{id:'first-leaf',title:'卷首圖'}];
   const raw=JSON.stringify({schemaVersion:1,bookId,chapters});
   const meta={id:bookId,aliases:[],chapterCount:chapters.length,contentSha256:sha(raw)};
   const assets=new Map(),calls=[];
@@ -38,6 +39,7 @@ test('读取目录、单卷重试与完整离线数据在同一章节坐标系�
   await Promise.all([reader.ensureReaderRange(0,0,0),reader.ensureReaderRange(0,0,0)]);
   assert.equal(calls.length,2);
   assert.equal(directory[0].blocks[1].note,'夹注');
+  assert.deepEqual(JSON.parse(JSON.stringify(directory[0].figures)),chapters[0].figures);
   assert.equal(directory[4].blocks,undefined);
   bad=true;
   await assert.rejects(reader.ensureReaderRange(0,4,4),/校验/);

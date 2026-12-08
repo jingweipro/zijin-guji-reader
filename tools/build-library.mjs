@@ -41,8 +41,21 @@ for(const dir of args){
    const bytes=await readFile(p);assert.equal(bytes.length,e.bytes);assert.equal(sha256(bytes),e.sha256);return bytes;
   }
   const meta=JSON.parse(await checked(base+'meta.json'));
-  const raw=await checked(base+'content.json'),content=JSON.parse(raw);
-  validateBook(meta,content,raw.toString());
+  const raw=await checked(base+'content.json');
+  const source=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(raw);
+  const content=JSON.parse(source);
+  validateBook(meta,content,source);
+  for (const chapter of content.chapters) {
+   for (const figure of chapter.figures || []) {
+    if (!figure.image) continue;
+    const name=base+'figures/'+figure.image.sha256+'.png';
+    if (files.has(name)) continue;
+    const bytes=await checked(name);
+    assert(sha256(bytes)===figure.image.sha256 &&
+      bytes.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')),'Invalid figure PNG '+id);
+    add(name,bytes);
+   }
+  }
   assert(meta.id===id&&meta.rights.publicApproved&&meta.exports?.licence===b.licence);
   assert(meta.exports.contentSha256===meta.contentSha256);
   const grant=meta.attribution||meta.exports;
@@ -76,7 +89,7 @@ for(const dir of args){
   const readingIndex=index.index(meta,content);
   books.push(readingIndex?{...meta,readingIndex}:meta);seen.add(id);
   add(base+'meta.json',serialize(meta));add(base+'content.json',raw);
-  add(base+'offline.js',offlineScript(id,raw.toString()));
+  add(base+'offline.js',offlineScript(id,source));
  }
 }
 assert(books.length,'No selected books');
