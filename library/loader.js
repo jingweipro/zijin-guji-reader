@@ -93,7 +93,7 @@ async function ensureReaderRange(index,from,to){
   const data=await readingAsset(parts[shard]),targets=chapters.filter(c=>c.shard===shard);
   if(!Array.isArray(data)||data.length!==targets.length ||
      data.some((c,i)=>c.id!==targets[i].id || c.title!==targets[i].title || !Array.isArray(c.blocks)))throw Error('卷篇内容与目录不符');
-  data.forEach((c,i)=>{targets[i].blocks=c.blocks})
+  data.forEach((c,i)=>{targets[i].blocks=c.blocks;if(c.figures)targets[i].figures=c.figures})
  }
  return chapters
 }

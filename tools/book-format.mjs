@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, writeFile, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {validateFigures} from './figure-format.mjs';
 
 export const MAX_BOOK_BYTES = 24 * 1024 * 1024;
 export const validId = id => typeof id === 'string' && /^[a-z][a-z0-9-]{0,119}$/.test(id);
@@ -10,6 +11,7 @@ export const serialize = value => JSON.stringify(value, null, 2) + '\n';
 export const catalogScript = catalog => 'const GujiCatalog = ' + JSON.stringify(catalog) + ';\n';
 export const offlineScript = (id, raw) => 'registerOfflineBook(' + JSON.stringify(id) + ',' + JSON.stringify(raw) + ');\n';
 export const sourceKinds = ['original','transcription','annotation','translation','facsimile'];
+export const decodeBookBytes = bytes => new TextDecoder('utf-8', {fatal:true, ignoreBOM:true}).decode(bytes);
 const nonblank = s => typeof s === 'string' && Boolean(s.trim());
 
 export function validateMeta(meta) {
@@ -73,6 +75,7 @@ export function validateBook(meta, content, raw = serialize(content)) {
   assert.equal(sha256(raw), meta.contentSha256, 'content.json 字节校验失败');
   assert.deepEqual(JSON.parse(raw), content, '验证对象并非所登记的原文');
   const characters = validateContent(meta.id, content);
+  for (const chapter of content.chapters) validateFigures(meta, chapter);
   assert.equal(meta.chapterCount, content.chapters.length, '目录篇数不匹配');
   assert.equal(meta.characters, characters, '汉字计数不匹配');
 }

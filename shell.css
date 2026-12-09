@@ -117,3 +117,8 @@ body.night .reader-letter-sheet{color-scheme:dark}
 .reader-letter .letter-citation{border-inline-start:2px solid var(--line);padding-inline-start:12px;margin-bottom:12px}
 .reader-letter [role=status] textarea{display:block;margin-top:6px;min-height:80px}
 .reader-letter a:not(.letter-actions a){color:inherit}
+.reader-letter .letter-recipient{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:8px 0}
+.letter-recipient span{overflow-wrap:anywhere}
+.reader-letter .letter-public{margin:14px 0 0}
+.letter-public a{display:inline-flex;align-items:center;min-height:44px}
+.reader-letter .letter-public small{display:inline-block;margin:0 0 0 6px}
